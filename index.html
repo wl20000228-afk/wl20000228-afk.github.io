@@ -43,7 +43,6 @@
   .phone{width:196px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff}
   .phone img{width:100%;display:block}
   .phone.tilt{margin-top:26px}
-
   section{padding:76px 0;border-bottom:1px solid var(--line)}
   .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
   .sec-num{font-size:12px;color:var(--moss);font-weight:600;letter-spacing:.1em}
@@ -251,6 +250,21 @@
   .foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
   .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:rgba(23,33,31,.9);color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:120}
   .toast.on{opacity:1}
+  /* 窄屏收敛（放末尾确保覆盖前面的 .phone 宽度） */
+  html,body{overflow-x:hidden}
+  *{min-width:0}
+  @media (max-width:620px){
+    .wrap{padding-left:18px;padding-right:18px}
+    header.hero{padding:40px 0 34px}
+    h1{font-size:33px;line-height:1.12}
+    .lede{font-size:15px}
+    .phones{display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-content:stretch;overflow:visible}
+    .phones .phone{width:100%;max-width:100%}
+    .phones .phone img{height:auto}
+    .phones .phone.tilt{margin-top:14px}
+    .metrics{gap:10px;margin-top:24px}
+    .metrics .metric{padding:12px 14px}
+  }
 </style>
 </head>
 <body>
